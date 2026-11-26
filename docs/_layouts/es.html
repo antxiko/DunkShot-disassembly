@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The game — Dunk Shot (HAL Laboratory, 1986)</title>
+<title>{{ page.title }} — Dunk Shot (Konami, 1986)</title>
 <style>
 :root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
   --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
@@ -82,25 +82,6 @@ footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
 .galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
 audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
 </style>
-<div class="w"><nav class="top"><a href="index.html">Home</a><a href="GETTING-STARTED.html">Start</a><a href="THE-GAME.html" style=color:var(--tinta)>The game</a><a href="THE-CARTRIDGE.html">The cartridge</a><a href="THE-CODE.html">The code</a><a href="FINDINGS.html">Findings</a><a href="IN-THE-EMULATOR.html">In the emulator</a><a href="OPEN-QUESTIONS.html">Open questions</a><a href="THE-MSX2-PATCH.html">MSX2 patch</a><a href="es/EL-JUEGO.html" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
-<h1 id="the-game">The game</h1>
-<p>Dunk Shot is <b>three-on-three</b> basketball seen from the stands: a court almost twice as wide as the screen, two teams of three players on court (from a roster of eight) and a match in two halves of 5, 10, 15 or 20 minutes.</p>
-<p><img src="imagenes/pista_area1.png" alt="The whole court"></p>
-<h2 id="the-menus">The menus</h2>
-<p>Space takes you from the title to the first menu: <b>SET-UP</b>, <b>LEFT TEAM</b>, <b>RIGHT TEAM</b> and <b>TRADE</b>. Left alone, after 1,500 frames (<code>0x405E</code>) the demo starts.</p>
-<p>The two team screens have MAKE TEAM (a three-letter name and eight players of eight letters), LOAD DATA, READY-MADE, COMPUTER (the eight computer teams) and EDIT TEAM, with STARTERS to pick the three starters and SAVE DATA and VERIFY for the tape. TRADE swaps players between the two teams.</p>
-<p><img src="imagenes/equipo.png" alt="The team screen"></p>
-<p>SET-UP has PLAY, STARTERS, CHANGE SIDES, COLOR OF WEAR, LENGTH OF HALF (5, 10, 15 or 20 minutes: <code>0x73A3</code> multiplies by 300 seconds) and COLOR OF COURT, the three courts. At start-up both teams belong to the computer: with PLAY the match plays itself.</p>
-<p><img src="imagenes/setup.png" alt="SET-UP"></p>
-<h2 id="the-teams">The teams</h2>
-<p>A player takes 29 bytes (<code>0x7E2E</code> returns the field asked for): eight letters of name, the look (0-31, one of the 32 skin-and-hair pairs at <code>0x80E4</code>) and the skills, which the statistics screen labels <b>S</b>, <b>J</b> and <b>R</b>. A team is 0xEC bytes: three letters, the level, the colour and the eight players.</p>
-<p>The eight computer teams, ELM, JNR, HIG, COL, YUG, ESP, USA and PRO, are levels 1 to 8: <code>0x72CA</code> generates their players with 30, 20 and 25 points plus 30 for each level above the first, and a random look. That 0xEC-byte block is what SAVE DATA writes to tape and what TRADE swaps (<code>0x8201</code>).</p>
-<p><img src="imagenes/colores_jugadores.png" alt="The 32 looks"></p>
-<h2 id="the-match">The match</h2>
-<p>Six players on court, each with their two fixed team-mates (<code>0xBF1E</code>), the ball and the net. The whole court is 56 columns (<code>0xB69E</code>); the screen shows 32 and jumps one column at a time (<code>0x5F33</code>, <code>0x5E7C</code>). At the top, the scoreboard: names, team fouls (TF), points, time and half.</p>
-<p><img src="imagenes/partido.png" alt="The match at the tip-off"></p>
-<p>A basket is worth 2 inside the key and from mid-range, 3 from forty or more away from the basket and 1 for a free throw (<code>0x772E</code>); three seconds in the key (210 frames, <code>0x76EA</code>) is 3 SECOND.</p>
-<p>The fouls and violations the game calls are the twelve at <code>0x796F</code>: TRAVELLING, 3, 5, 10 and 30 SECOND, CHARGING, HACKING, HOLDING, PUSHING and BLOCKING, plus the two counter labels. The statistics screen carries FOULS and FATIGUE per player. At the break, HALF TIME; at the end, GAME OVER and PUSH ANY KEY (<code>0x8BF3</code>, <code>0x8C21</code>).</p>
-<h2 id="the-controls">The controls</h2>
-<p>Read from the code (<code>0xB9C3</code> and <code>0xBA16</code>): the human team on the left uses joystick 1 or, failing that, the cursor keys with <code>[</code> to shoot and RETURN to pass; the one on the right, joystick 2 or four keys from rows 3 and 5 of the keyboard matrix with TAB and CTRL. Button 2 of the team with the ball in the opponent&#x27;s half changes the play; the one of the team without the ball changes the controlled defender (<code>0x622A</code>, <code>0x627F</code>). The menus take the cursor keys, space and ESC.</p>
-<footer><p><em>Dunk Shot</em> was published by HAL Laboratory for the MSX in 1986; it is 32 KB. All rights in the game remain with their holders. This is preservation, study and documentation work, and the cartridge image is not distributed.</p></footer></div>
+<div class="w"><nav class="top"><a href="index.html"{% if page.name == "index.md" %} style=color:var(--tinta){% endif %}>Portada</a><span style="opacity:.35">|</span><a href="EL-JUEGO.html"{% if page.name == "EL-JUEGO.md" %} style=color:var(--tinta){% endif %}>El juego</a><a href="LAS-IMAGENES.html"{% if page.name == "LAS-IMAGENES.md" %} style=color:var(--tinta){% endif %}>Lo que el cartucho dibuja</a><span style="opacity:.35">|</span><a href="CURIOSIDADES.html"{% if page.name == "CURIOSIDADES.md" %} style=color:var(--tinta){% endif %}>Curiosidades</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html"{% if page.name == "POR-DENTRO.md" %} style=color:var(--tinta){% endif %}>Por dentro</a><a href="EL-PARCHE-MSX2.html"{% if page.name == "EL-PARCHE-MSX2.md" %} style=color:var(--tinta){% endif %}>El parche MSX2</a><a href="../{% case page.name %}{% when "EL-JUEGO.md" %}THE-GAME.html{% when "LAS-IMAGENES.md" %}THE-PICTURES.html{% when "CURIOSIDADES.md" %}CURIOSITIES.html{% when "POR-DENTRO.md" %}UNDER-THE-HOOD.html{% when "EL-PARCHE-MSX2.md" %}THE-MSX2-PATCH.html{% else %}index.html{% endcase %}" style="margin-left:auto;color:var(--oro)">English</a></nav>
+{{ content }}
+<footer><p><em>Dunk Shot</em> lo public&oacute; HAL Laboratory para MSX en 1986; son 32 KB. Todos los derechos sobre el juego siguen siendo de sus titulares. Este trabajo es de preservaci&oacute;n, estudio y documentaci&oacute;n, y la imagen del cartucho no se distribuye.</p></footer></div>

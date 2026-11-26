@@ -8,7 +8,7 @@ Dunk Shot parpadea porque cada jugador son cuatro sprites apilados y el
 TMS9918 no pinta más de cuatro por línea: el juego los reparte a propósito:
 los siete grupos van ordenados por profundidad a una tabla de atributos y al
 revés a otra, y se enseñan en cuadros alternos ([El
-código](EL-CODIGO.md#los-sprites-y-el-parpadeo)). El V9938 del MSX2 pinta
+código](POR-DENTRO.html#los-sprites-y-el-parpadeo)). El V9938 del MSX2 pinta
 ocho por línea, así que el mismo cartucho puede dejar de repartirlos.
 `parche/dunkshot_msx2.ips` es un parche IPS de 292 bytes que hace eso: 164
 bytes cambiados en 24 tramos, y el resultado sigue jugándose en un MSX1 como
@@ -41,7 +41,7 @@ lejanos, los de atrás, los que no se pintan. El reloj del partido va al mismo p
     sh tools/lanza_parpadeo.sh work/p_msx2 Philips_NMS_8250 work/dunkshot_msx2.rom 8 20 50 "8 8 0x01 11 8 0x01 14 8 0x01"
 
 Los argumentos son el directorio de salida, la máquina, la ROM, el límite,
-los segundos medidos y las teclas como en [En el emulador](EN-EL-EMULADOR.md);
+los segundos medidos y las teclas como en [En el emulador](POR-DENTRO.html);
 el MSX2 arranca más tarde, de ahí las teclas más tarde. Con `DS_THROTTLE=on`
 corre a velocidad real, para verlo. Todo esto está medido en openMSX; nadie
 lo ha pasado aún por una máquina real.

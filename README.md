@@ -36,7 +36,7 @@ sha256  a1891e038566596a9f67067b8ea4694709aa9fee93c8ac0379360b30ea3abe62
 make
 ```
 
-The details are in [Getting started](docs/GETTING-STARTED.md). `make parche`
+The details are in [Getting started](docs/UNDER-THE-HOOD.md). `make parche`
 builds the [MSX2 patch](docs/THE-MSX2-PATCH.md), which removes most of the
 flicker on an MSX2 and still plays on an MSX1; it has its own repository,
 [DunkShot-MSX2-Patch](https://github.com/antxiko/DunkShot-MSX2-Patch).

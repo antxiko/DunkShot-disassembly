@@ -81,156 +81,6 @@ PORTADA = {
     ),
 }
 
-HALLAZGOS = {
-    "es": [
-        ("La pista mide 56 columnas y se ve por una ventana de 32",
-         "<p>Toda la pista, con las gradas y la pancarta SUPER PLAYERS DUNK SHOT "
-         "* HAL LABORATORY, es un mapa de 56 &times; 24 patrones comprimido en "
-         "<code>0xB69E</code>. No hay desplazamiento por hardware: "
-         "<code>0x5F33</code> copia a la tabla de nombres, fila a fila, las 32 "
-         "columnas que empiezan en la de <code>0xE830</code> (de la 0 a la 24), "
-         "y <code>0x5E7C</code> la mueve de columna en columna cuando el balón "
-         "cruza el centro. El marcador de 21 &times; 4 (<code>0x77AB</code>) va "
-         "encima, en la columna 6.</p>"),
-        ("Cada jugador son cuatro sprites, y de ahí el parpadeo",
-         "<p>Pelo, piel de arriba, camiseta y piel de abajo: cuatro sprites de "
-         "16 &times; 16 por jugador, seis jugadores, más la red, el balón, su "
-         "sombra y la flecha. El TMS9918 solo pinta cuatro sprites por línea, "
-         "así que <code>0x5E1B</code> ordena los siete grupos por profundidad, "
-         "<code>0x5C0B</code> los monta en ese orden, <code>0x5BAB</code> los "
-         "copia también al revés y los dos órdenes van a dos tablas de "
-         "atributos (0x1B00 y 0x1F00) que el registro 5 alterna cada cuadro "
-         "(<code>0x5B77</code>): un cuadro van delante los cercanos y al "
-         "siguiente los lejanos. El parpadeo está "
-         "programado a propósito. En un MSX2, con ocho sprites por línea, "
-         "<a href=\"EL-PARCHE-MSX2.html\">un parche de 164 bytes</a> lo baja de "
-         "66,7 sprites sin pintar por cuadro a 1,7.</p>"),
-        ("Las 160 poses y los 32 aspectos",
-         "<p>Una pose son cuatro números de patrón (<code>0xA4CE</code>) y "
-         "cuatro desplazamientos (<code>0xA38E</code>, uno por grupo de cuatro "
-         "poses) que <code>0x5C40</code> resta de la posición de los pies; los "
-         "196 patrones viven en RAM, descomprimidos de <code>0x9725</code>, "
-         "<code>0x9B08</code>, <code>0x9F80</code> y <code>0xA360</code>. El "
-         "aspecto de cada jugador es una de las 32 parejas de "
-         "<code>0x80E4</code> (piel 0x0B, 0x0A o 0x01 y once colores de pelo) y "
-         "la camiseta es el color del equipo (<code>0xEA2C</code>/"
-         "<code>0xEA5C</code>).</p><p>Pose, patrones y colores están cotejados "
-         "en los seis jugadores de dos volcados de openMSX.</p>"),
-        ("Los equipos de la máquina se fabrican por nivel",
-         "<p>ELM, JNR, HIG, COL, YUG, ESP, USA y PRO no son plantillas "
-         "guardadas: son los niveles 1 a 8. Al elegir uno, <code>0x72CA</code> "
-         "genera ocho jugadores con 30, 20 y 25 puntos de habilidad más 30 por "
-         "cada nivel por encima del primero, y un aspecto al azar sacado del "
-         "registro R del Z80. El nombre se copia de la lista de "
-         "<code>0x7CA1</code> y el nivel se guarda en el byte 3 del equipo.</p>"),
-        ("Los equipos se graban en cinta como un BSAVE",
-         "<p>SAVE DATA escribe con la BIOS de casete el bloque del equipo (0xEC "
-         "bytes: nombre, nivel, color y ocho jugadores de 29) con la cabecera "
-         "de los binarios, diez 0xD0, y un nombre de seis letras: las tres del "
-         "equipo y tres 0x7F (<code>0x8C33</code>). LOAD DATA lo busca y lo lee "
-         "(<code>0x8C71</code>) y VERIFY lo compara byte a byte "
-         "(<code>0x8C87</code>).</p>"),
-        ("Tres pistas, una tabla de colores cada una",
-         "<p>COLOR OF COURT elige entre tres tablas de color comprimidas "
-         "(<code>0xABA8</code>, <code>0xACB0</code> y <code>0xADB8</code>: 264 "
-         "bytes cada una, 2.000 al descomprimir) para los mismos 250 patrones. "
-         "Verde, azul y roja; las gradas y la pancarta no cambian.</p>"),
-        ("Las jugadas de la máquina",
-         "<p>La tabla de 720 bytes de <code>0xAF5F</code> son cinco formaciones "
-         "con seis variantes cada una, y en cada variante un guion de ocho "
-         "bytes por jugador: una espera y puntos (Y, X, código) hasta un 0x80. "
-         "<code>0x6F48</code> elige la variante con la formación en curso y un "
-         "bit al azar, y el botón 2 del equipo con balón en campo contrario "
-         "pasa a la siguiente.</p>"),
-        ("Lo que no se pinta y lo que no corre nadie",
-         "<p>Tres patrones de la pista (0x73, 0x85 y 0x86) y la E y la S de un "
-         "ESC del juego de patrones del logotipo (0xFB, 0xFC) no salen nunca; "
-         "la C (0xFD) sí, en el título. Un patrón de sprite, el 195, no lo usa "
-         "ninguna pose. Y diecisiete trozos de código a los que no se llega: "
-         "entradas alternativas, un contador de cinco cifras "
-         "(<code>0x7AAE</code>) y una rutina que escribe un cero en la propia "
-         "ROM (<code>0x8B3C</code>), de cuando el programa corría en RAM.</p>"
-         "<p>En <code>0x4EEC</code>, además, todo apunta a un fallo del "
-         "original: carga <code>ld hl,(0xE6DF)</code> donde el código vecino "
-         "hace pensar en <code>ld hl,0xE6DF</code>, y compara y escribe en la "
-         "dirección que forman &laquo;quién tiró&raquo; y &laquo;saltador "
-         "izquierdo&raquo;, que al arrancar es 0xFFFF.</p>"),
-    ],
-    "en": [
-        ("The court is 56 columns wide and is seen through a 32-column window",
-         "<p>The whole court, with the stands and the SUPER PLAYERS DUNK SHOT * "
-         "HAL LABORATORY banner, is a 56 &times; 24 map of patterns compressed "
-         "at <code>0xB69E</code>. There is no hardware scrolling: "
-         "<code>0x5F33</code> copies into the name table, row by row, the 32 "
-         "columns starting at the one in <code>0xE830</code> (0 to 24), and "
-         "<code>0x5E7C</code> moves it one column at a time when the ball "
-         "crosses the centre. The 21 &times; 4 scoreboard (<code>0x77AB</code>) "
-         "goes on top, at column 6.</p>"),
-        ("Every player is four sprites, hence the flicker",
-         "<p>Hair, upper skin, shirt and lower skin: four 16 &times; 16 sprites "
-         "per player, six players, plus the net, the ball, its shadow and the "
-         "arrow. The TMS9918 only draws four sprites per line, so "
-         "<code>0x5E1B</code> sorts the seven groups by depth, <code>0x5C0B</code> "
-         "builds them in that order, <code>0x5BAB</code> copies them reversed "
-         "as well, and the two orders go to two attribute tables (0x1B00 and "
-         "0x1F00) that register 5 alternates every frame (<code>0x5B77</code>): "
-         "one frame the near players are in front, the next the far ones. The "
-         "flicker is "
-         "deliberate. On an MSX2, with eight sprites per line, "
-         "<a href=\"THE-MSX2-PATCH.html\">a 164-byte patch</a> brings it down "
-         "from 66.7 sprites not drawn per frame to 1.7.</p>"),
-        ("The 160 poses and the 32 looks",
-         "<p>A pose is four pattern numbers (<code>0xA4CE</code>) and four "
-         "offsets (<code>0xA38E</code>, one per group of four poses) that "
-         "<code>0x5C40</code> subtracts from the position of the feet; the 196 "
-         "patterns live in RAM, decompressed from <code>0x9725</code>, "
-         "<code>0x9B08</code>, <code>0x9F80</code> and <code>0xA360</code>. "
-         "Each player's look is one of the 32 pairs at <code>0x80E4</code> "
-         "(skin 0x0B, 0x0A or 0x01 and eleven hair colours) and the shirt is "
-         "the team colour (<code>0xEA2C</code>/<code>0xEA5C</code>).</p><p>Pose, "
-         "patterns and colours are checked on the six players of two openMSX "
-         "dumps.</p>"),
-        ("Computer teams are generated by level",
-         "<p>ELM, JNR, HIG, COL, YUG, ESP, USA and PRO are not stored rosters: "
-         "they are levels 1 to 8. When one is chosen, <code>0x72CA</code> "
-         "generates eight players with 30, 20 and 25 skill points plus 30 for "
-         "each level above the first, and a random look taken from the Z80's "
-         "R register. The name is copied from the list at <code>0x7CA1</code> "
-         "and the level is kept in byte 3 of the team.</p>"),
-        ("Teams are saved to tape as a BSAVE",
-         "<p>SAVE DATA writes the team block (0xEC bytes: name, level, colour "
-         "and eight 29-byte players) with the cassette BIOS, using the binary "
-         "header, ten 0xD0 bytes, and a six-letter name: the team's three "
-         "letters and three 0x7F (<code>0x8C33</code>). LOAD DATA finds and "
-         "reads it (<code>0x8C71</code>) and VERIFY compares it byte for byte "
-         "(<code>0x8C87</code>).</p>"),
-        ("Three courts, one colour table each",
-         "<p>COLOR OF COURT chooses between three compressed colour tables "
-         "(<code>0xABA8</code>, <code>0xACB0</code> and <code>0xADB8</code>: "
-         "264 bytes each, 2,000 when decompressed) for the same 250 patterns. "
-         "Green, blue and red; the stands and the banner do not change.</p>"),
-        ("The computer's plays",
-         "<p>The 720-byte table at <code>0xAF5F</code> is five formations with "
-         "six variants each, and in every variant an eight-byte script per "
-         "player: a delay and waypoints (Y, X, code) up to a 0x80. "
-         "<code>0x6F48</code> picks the variant from the current formation and "
-         "a random bit, and button 2 of the team with the ball in the "
-         "opponent's half moves on to the next one.</p>"),
-        ("What is never drawn and what nobody runs",
-         "<p>Three court patterns (0x73, 0x85 and 0x86) and the E and S of an "
-         "ESC in the logo's pattern set (0xFB, 0xFC) are never shown; the C "
-         "(0xFD) is, in the title. One sprite pattern, number 195, is used by "
-         "no pose. And seventeen pieces of code nobody reaches: alternative "
-         "entries, a five-digit counter (<code>0x7AAE</code>) and a routine "
-         "that writes a zero into the ROM itself (<code>0x8B3C</code>), from "
-         "when the program ran in RAM.</p><p>At <code>0x4EEC</code>, besides, "
-         "everything points to a bug in the original: it loads "
-         "<code>ld hl,(0xE6DF)</code> where the surrounding code suggests "
-         "<code>ld hl,0xE6DF</code>, and compares and writes at the address "
-         "formed by &ldquo;who shot&rdquo; and &ldquo;left jumper&rdquo;, which "
-         "is 0xFFFF at start-up.</p>"),
-    ],
-}
 
 # La cabecera: el rotulo del titulo, dibujado desde la ROM (tools/imagenes.py)
 LOGOTIPO = "rotulo.png"
@@ -336,3 +186,44 @@ GALERIA = [
      "What is never drawn: court patterns 0x73, 0x85 and 0x86 and the E and S of "
      "ESC; the C does appear in the title."),
 ]
+
+EDITOR = 'Konami'
+
+# La portada: las cifras y el pie tal como estaban
+for _i, _c in {'es': ([('100 %', 'del binario explicado'), ('1.289', 'rutinas con nombre'), ('43,2 %', 'del listado comentado'), ('20.642', 'bytes de código'), ('12.126', 'bytes de datos'), ('0', 'bytes sin identificar')], 'El cartucho en cifras', 'Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de HAL Laboratory, y la imagen del cartucho no se distribuye.'), 'en': ([('100%', 'of the binary explained'), ('1,289', 'named routines'), ('43.2%', 'of the listing commented'), ('20,642', 'bytes of code'), ('12,126', 'bytes of data'), ('0', 'bytes unidentified')], 'The cartridge in numbers', 'This is documentation and preservation work: the code and artwork still belong to their authors and to HAL Laboratory, and the cartridge image is not distributed.')}.items():
+    PORTADA[_i]["cifras"] = _c[0]
+    PORTADA[_i]["h_num"] = _c[1]
+    PORTADA[_i]["pie_leg"] = _c[2]
+
+PAGINAS = [
+    [('THE-GAME.html', 'EL-JUEGO.html', 'The game', 'El juego',
+      'what the game is and how it plays',
+      'qu&eacute; es el juego y c&oacute;mo se juega'),
+     ('THE-PICTURES.html', 'LAS-IMAGENES.html', 'What the cartridge draws', 'Lo que el cartucho dibuja',
+      'every picture drawn from the ROM, with its caption',
+      'todas las im&aacute;genes dibujadas desde la ROM, con su pie')],
+    [('CURIOSITIES.html', 'CURIOSIDADES.html', 'Curiosities', 'Curiosidades',
+      'what turned up when taking it apart, and what is still open',
+      'lo que apareci&oacute; al desmontarlo y lo que queda abierto')],
+    [('UNDER-THE-HOOD.html', 'POR-DENTRO.html', 'Under the hood', 'Por dentro',
+      'getting started, the cartridge, the code and the emulator',
+      'empezar, el cartucho, el c&oacute;digo y el emulador'),
+     ('THE-MSX2-PATCH.html', 'EL-PARCHE-MSX2.html', 'The MSX2 patch', 'El parche MSX2',
+      'the patch has its own repository and',
+      'el parche tiene repositorio y web')],
+]
+
+VIEJAS = {
+    'FINDINGS.html': 'CURIOSITIES.html',
+    'HALLAZGOS.html': 'CURIOSIDADES.html',
+    'GETTING-STARTED.html': 'UNDER-THE-HOOD.html',
+    'EMPEZAR.html': 'POR-DENTRO.html',
+    'IN-THE-EMULATOR.html': 'UNDER-THE-HOOD.html',
+    'EN-EL-EMULADOR.html': 'POR-DENTRO.html',
+    'OPEN-QUESTIONS.html': 'CURIOSITIES.html',
+    'PREGUNTAS-ABIERTAS.html': 'CURIOSIDADES.html',
+    'THE-CARTRIDGE.html': 'UNDER-THE-HOOD.html',
+    'EL-CARTUCHO.html': 'POR-DENTRO.html',
+    'THE-CODE.html': 'UNDER-THE-HOOD.html',
+    'EL-CODIGO.html': 'POR-DENTRO.html',
+}

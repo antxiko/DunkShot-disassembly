@@ -7,7 +7,7 @@ the IPS, the tools and the measurements; this page is the summary.
 Dunk Shot flickers because every player is four sprites stacked on top of
 each other and the TMS9918 draws no more than four per line: the game shares
 them out on purpose: the seven groups go sorted by depth into one attribute
-table and reversed into another, shown on alternate frames ([The code](THE-CODE.md#the-sprites-and-the-flicker)). The V9938 of
+table and reversed into another, shown on alternate frames ([The code](UNDER-THE-HOOD.html#the-sprites-and-the-flicker)). The V9938 of
 the MSX2 draws eight per line, so the same cartridge can stop sharing them
 out. `parche/dunkshot_msx2.ips` is a 292-byte IPS patch that does that: 164
 bytes changed in 24 stretches, and the result still plays on an MSX1 as the
@@ -40,7 +40,7 @@ behind, that are not drawn. The match clock runs at the same pace.
     sh tools/lanza_parpadeo.sh work/p_msx2 Philips_NMS_8250 work/dunkshot_msx2.rom 8 20 50 "8 8 0x01 11 8 0x01 14 8 0x01"
 
 The arguments are the output directory, the machine, the ROM, the limit, the
-seconds measured and the keys as in [In the emulator](IN-THE-EMULATOR.md);
+seconds measured and the keys as in [In the emulator](UNDER-THE-HOOD.html);
 the MSX2 boots later, hence the later keys. With `DS_THROTTLE=on` it runs at
 real speed, to watch it. Everything here is measured in openMSX; nobody has
 run it on real hardware yet.

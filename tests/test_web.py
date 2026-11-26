@@ -110,14 +110,17 @@ class LaGaleria(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(imgdir, cw.LOGOTIPO)))
 
     def test_las_ocho_paginas_en_los_dos_idiomas(self):
-        en = {"GETTING-STARTED", "THE-GAME", "THE-CARTRIDGE", "THE-CODE",
-              "FINDINGS", "IN-THE-EMULATOR", "OPEN-QUESTIONS", "THE-MSX2-PATCH"}
-        es = {"EMPEZAR", "EL-JUEGO", "EL-CARTUCHO", "EL-CODIGO",
-              "HALLAZGOS", "EN-EL-EMULADOR", "PREGUNTAS-ABIERTAS", "EL-PARCHE-MSX2"}
-        for carpeta, nombres in (("docs", en), (os.path.join("docs", "es"), es)):
-            hay = {fn[:-3] for fn in os.listdir(os.path.join(RAIZ, carpeta)) if fn.endswith(".md")}
-            self.assertTrue(nombres <= hay, (carpeta, nombres - hay))
-
-
+        """Las paginas de contenido_web.PAGINAS, en un .md por idioma."""
+        import sys
+        _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        DOCS = os.path.join(_R, "docs")
+        sys.path.insert(0, os.path.join(_R, "tools"))
+        import contenido_web as _C
+        for b in _C.PAGINAS:
+            for p in b:
+                self.assertTrue(os.path.exists(os.path.join(DOCS, p[0][:-5] + ".md")), p[0])
+                self.assertTrue(os.path.exists(os.path.join(DOCS, "es", p[1][:-5] + ".md")), p[1])
+        for carpeta in (DOCS, os.path.join(DOCS, "es")):
+            self.assertTrue(os.path.exists(os.path.join(carpeta, "index.html")))
 if __name__ == "__main__":
     unittest.main()
